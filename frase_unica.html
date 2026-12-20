@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Troca de Frase Única</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f7f6;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+
+        .frase-container {
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        #fraseExibida {
+            color: #444;
+            font-size: 1.2rem;
+            font-style: italic;
+            line-height: 1.6;
+            transition: opacity 0.3s ease;
+        }
+
+        #btnTrocar {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            box-shadow: 0 4px 6px rgba(40,167,69,0.2);
+        }
+
+        #btnTrocar:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(40,167,69,0.3);
+        }
+
+        #btnTrocar:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2 id="titulo">Mensagem Inicial</h2>
+
+        <div class="frase-container">
+            <p id="fraseExibida">Esta é a primeira frase apresentada.</p>
+        </div>
+
+        <button id="btnTrocar" onclick="trocarFrase()">
+            Clique para Trocar
+        </button>
+    </div>
+
+    <script>
+        function trocarFrase() {
+            const elementoFrase = document.getElementById(\'fraseExibida\');
+            const botao = document.getElementById(\'btnTrocar\');
+            const titulo = document.getElementById(\'titulo\');
+
+            // Nova frase que será exibida após o clique
+            const novaFrase = "A frase foi trocada com sucesso! O objetivo foi alcançado.";
+
+            // Efeito visual de transição
+            elementoFrase.style.opacity = 0;
+
+            setTimeout(() => {
+                // Altera o conteúdo
+                elementoFrase.innerText = novaFrase;
+                titulo.innerText = "Mensagem Final";
+
+                // Restaura a opacidade
+                elementoFrase.style.opacity = 1;
+
+                // Desabilita o botão para que não ocorram mais trocas
+                botao.disabled = true;
+                botao.innerText = "Frase já trocada";
+            }, 200);
+        }
+    </script>
+
+</body>
+</html>
